@@ -1,0 +1,75 @@
+import SectionTitle from '../components/ui/SectionTitle'
+
+const services = [
+  {
+    title: 'Landing Page Development',
+    description:
+      'High-converting, responsive landing pages optimized for your business needs.',
+    icon: '📄',
+  },
+  {
+    title: 'Company Profile Website',
+    description:
+      'Modern and professional company profile website that reflects your brand identity.',
+    icon: '🏢',
+  },
+  {
+    title: 'Business Website',
+    description:
+      'Complete business website with features needed to support business growth.',
+    icon: '💼',
+  },
+  {
+    title: 'Website Maintenance',
+    description:
+      'Website maintenance services including updates, security, and performance optimization.',
+    icon: '🔧',
+  },
+  {
+    title: 'Responsive Application Development',
+    description:
+      'Responsive application development that runs smoothly on all devices, desktop and mobile.',
+    icon: '📱',
+  },
+  {
+    title: 'Application Maintenance',
+    description:
+      'Application maintenance including bug fixes, feature updates, and technical support.',
+    icon: '🛠️',
+  },
+]
+
+export function Services() {
+  return (
+    <section id="services" className="section">
+      <div className="container max-w-[1200px] px-4 mx-auto">
+        <SectionTitle
+          title="Services"
+          description="Web and application development services I offer."
+          icon={null}
+        />
+
+        <div className="grid md:grid-cols-3 gap-6">
+          {services.map((service, idx) => (
+            <div
+              key={idx}
+              className="bg-[#FFFFFF] border border-[#E2E8F0] hover:border-[#2563EB] dark:bg-[#1E293B] dark:border-[#334155] dark:hover:border-[#38BDF8] rounded-xl p-6 text-center transition-colors"
+            >
+              <div className="w-12 h-12 rounded-2xl bg-[#2563EB]/10 dark:bg-[#38BDF8]/15 flex items-center justify-center mx-auto mb-4 text-2xl">
+                {service.icon}
+              </div>
+              <h3 className="text-lg font-bold text-[#0F172A] dark:text-[#F1F5F9] mb-2">
+                {service.title}
+              </h3>
+              <p className="text-[#64748B] dark:text-[#94A3B8] text-sm leading-relaxed">
+                {service.description}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export default Services

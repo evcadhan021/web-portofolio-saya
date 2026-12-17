@@ -1,0 +1,235 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    /* Day Mode */
+    --bg-main: #F8FAFC;
+    --bg-surface: #FFFFFF;
+    --text-main: #0F172A;
+    --accent: #2563EB;
+    --accent-hover: #1D4ED8;
+    --text-muted: #64748B;
+    --border-main: #E2E8F0;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --bg-main: #0F172A;
+    --bg-surface: #1E293B;
+    --text-main: #F1F5F9;
+    --accent: #38BDF8;
+    --accent-hover: #7DD3FC;
+    --text-muted: #94A3B8;
+    --border-main: #334155;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-[#F8FAFC] text-[#0F172A] antialiased;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 0.18px;
+    min-height: 100svh;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--text-main);
+  }
+
+  h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  h2 {
+    font-size: 2.25rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+
+  h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+
+  a {
+    color: var(--accent);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  a:hover {
+    color: var(--accent-hover);
+  }
+}
+
+@layer components {
+  .container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  .section {
+    padding: 5rem 0;
+  }
+
+  .section-title {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .section-title h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    color: var(--text-main);
+  }
+
+  .section-title p {
+    color: var(--text-muted);
+    font-size: 1rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+  }
+
+  .btn-primary:hover {
+    background: var(--accent-hover);
+    transform: translateY(-1px);
+  }
+
+  .btn-outline {
+    border: 2px solid var(--border-main);
+    color: var(--text-main);
+    background: transparent;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-main);
+    border-radius: 1.5rem;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+    border-color: var(--accent);
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .badge-frontend {
+    background: #eff6ff;
+    color: #1d4ed8;
+  }
+
+  .badge-mobile {
+    background: #f0fdf4;
+    color: #166534;
+  }
+
+  .badge-tools {
+    background: #faf5ff;
+    color: #7c3aed;
+  }
+
+  .badge-design {
+    background: #fffbeb;
+    color: #b45309;
+  }
+}
+
+/* ===== Dark Mode Overrides ===== */
+.dark .btn-primary {
+  background: var(--accent);
+  color: #0F172A;
+}
+
+.dark .btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.dark .btn-outline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.dark .card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+}
+
+.dark .badge-frontend {
+  background: #1E3A8A;
+  color: #60A5FA;
+}
+
+.dark .badge-mobile {
+  background: #064E3B;
+  color: #34D399;
+}
+
+.dark .badge-tools {
+  background: #3B0764;
+  color: #A78BFA;
+}
+
+.dark .badge-design {
+  background: #7C2D12;
+  color: #FB923C;
+}
+
+.dark footer {
+  background-color: #0F172A;
+  border-color: #334155;
+}
