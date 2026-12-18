@@ -12,7 +12,7 @@ const experiences = [
   {
     title: 'Frontend Developer',
     institution: 'Independent',
-    period: '2024 – Sekarang',
+    period: '2023 – Sekarang',
     type: 'Freelance',
     description:
       'Membangun berbagai jenis website seperti landing page, profil perusahaan, hingga aplikasi web dengan desain yang rapi dan optimal di berbagai perangkat.',
