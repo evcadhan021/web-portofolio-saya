@@ -1,7 +1,17 @@
 import { Mail, Phone, X, Link } from 'lucide-react'
 import { socials } from '../../data/socials'
+import logo from '../../assets/icons/LogoWebsite.png'
 
 const ICONS = { Mail, Phone, X, Link }
+const navigationLinks = [
+  { name: 'Home', href: '#home' },
+  { name: 'About', href: '#about' },
+  { name: 'Skills', href: '#skills' },
+  { name: 'Projects', href: '#projects' },
+  { name: 'Experience', href: '#experience' },
+  { name: 'Services', href: '#services' },
+  { name: 'AI Tools', href: '#ai' },
+]
 
 export function Footer() {
   const currentYear = new Date().getFullYear()
@@ -12,11 +22,7 @@ export function Footer() {
         <div className="grid md:grid-cols-4 gap-8 mb-10">
           <div>
             <div className="flex items-center gap-2 mb-4">
-              <span className="w-6 h-6 rounded-xl bg-[#2563EB] dark:bg-[#38BDF8] flex items-center justify-center text-white dark:text-[#0F172A]">
-                <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
-                </svg>
-              </span>
+              <img src={logo} alt="Logo DevPorto" className="w-8 h-8 object-contain" />
               <span className="font-heading font-bold text-xl text-[#0F172A] dark:text-[#F1F5F9] tracking-tight">
                 DevPorto
               </span>
@@ -33,7 +39,11 @@ export function Footer() {
                 const Icon = ICONS[social.icon]
                 return (
                   <li key={social.name} className="flex items-center gap-3">
-                    {Icon && <Icon className="w-4 h-4 text-[#64748B] dark:text-[#94A3B8]" />}
+                    {social.image ? (
+                      <img src={social.image} alt="" className="w-4 h-4 object-contain" />
+                    ) : (
+                      Icon && <Icon className="w-4 h-4 text-[#64748B] dark:text-[#94A3B8]" />
+                    )}
                     <a
                       href={social.href}
                       target="_blank"
@@ -51,18 +61,16 @@ export function Footer() {
           <div>
             <h3 className="text-[#0F172A] dark:text-[#F1F5F9] font-semibold mb-6">Navigasi</h3>
             <ul className="space-y-3 text-sm">
-              {['Home', 'About', 'Skills', 'Projects', 'Experience', 'Services'].map(
-                (item) => (
-                  <li key={item}>
-                    <a
-                      href={`#${item.toLowerCase()}`}
-                      className="text-[#64748B] hover:text-[#2563EB] dark:text-[#94A3B8] dark:hover:text-[#38BDF8] transition-colors"
-                    >
-                      {item}
-                    </a>
-                  </li>
-                )
-              )}
+              {navigationLinks.map((item) => (
+                <li key={item.name}>
+                  <a
+                    href={item.href}
+                    className="text-[#64748B] hover:text-[#2563EB] dark:text-[#94A3B8] dark:hover:text-[#38BDF8] transition-colors"
+                  >
+                    {item.name}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -79,7 +87,11 @@ export function Footer() {
                     rel="noopener noreferrer"
                     className="w-10 h-10 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-[#64748B] flex items-center justify-center hover:bg-[#2563EB] hover:text-white hover:border-[#2563EB] dark:bg-[#1E293B] dark:border-[#334155] dark:text-[#94A3B8] dark:hover:bg-[#38BDF8] dark:hover:text-[#0F172A] dark:hover:border-[#38BDF8] transition-all"
                   >
-                    {Icon && <Icon className="w-5 h-5" />}
+                    {social.image ? (
+                      <img src={social.image} alt="" className="w-5 h-5 object-contain" />
+                    ) : (
+                      Icon && <Icon className="w-5 h-5" />
+                    )}
                   </a>
                 )
               })}
@@ -92,10 +104,10 @@ export function Footer() {
             &copy; {currentYear} DevPorto. All rights reserved.
           </p>
           <div className="flex gap-6">
-            <a href="#" className="text-[#64748B] hover:text-[#2563EB] dark:text-[#94A3B8] dark:hover:text-[#38BDF8] transition-colors">
+            <a href="#privacy-policy" className="text-[#64748B] hover:text-[#2563EB] dark:text-[#94A3B8] dark:hover:text-[#38BDF8] transition-colors">
               Privacy Policy
             </a>
-            <a href="#" className="text-[#64748B] hover:text-[#2563EB] dark:text-[#94A3B8] dark:hover:text-[#38BDF8] transition-colors">
+            <a href="#terms-of-service" className="text-[#64748B] hover:text-[#2563EB] dark:text-[#94A3B8] dark:hover:text-[#38BDF8] transition-colors">
               Terms of Service
             </a>
           </div>

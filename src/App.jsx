@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import Navbar from './components/layout/Navbar'
 import Footer from './components/layout/Footer'
 import Home from './sections/Home'
@@ -6,11 +7,42 @@ import Skills from './sections/Skills'
 import Projects from './sections/Projects'
 import Experiences from './sections/Experiences'
 import Services from './sections/Services'
-import Testimonials from './sections/Testimonials'
 import Contact from './sections/Contact'
 import AiSection from './sections/AiSection'
+import LegalPage from './pages/LegalPage'
+
+const legalPages = new Set(['privacy-policy', 'terms-of-service'])
+
+function getCurrentPage() {
+  const hash = window.location.hash.slice(1)
+  return legalPages.has(hash) ? hash : 'home'
+}
 
 function App() {
+  const [currentPage, setCurrentPage] = useState(getCurrentPage)
+
+  useEffect(() => {
+    const handleHashChange = () => {
+      const hash = window.location.hash.slice(1)
+      setCurrentPage(legalPages.has(hash) ? hash : 'home')
+    }
+
+    window.addEventListener('hashchange', handleHashChange)
+    return () => window.removeEventListener('hashchange', handleHashChange)
+  }, [])
+
+  useEffect(() => {
+    if (legalPages.has(currentPage)) {
+      window.scrollTo(0, 0)
+      return
+    }
+
+    if (!window.location.hash) return
+
+    const sectionId = window.location.hash.slice(1)
+    requestAnimationFrame(() => document.getElementById(sectionId)?.scrollIntoView())
+  }, [currentPage])
+
   return (
     <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A] dark:bg-[#0F172A] dark:text-[#F1F5F9] transition-colors duration-300 relative overflow-hidden">
       {/* Background Decoration */}
@@ -24,15 +56,21 @@ function App() {
 
       <Navbar />
       <main className="flex-grow relative z-10">
-        <Home />
-        <About />
-        <Skills />
-        <Projects />
-        <Experiences />
-        <Services />
-        <Testimonials />
-        <AiSection />
-        <Contact />
+        {currentPage === 'home' ? (
+          <>
+            <Home />
+            <About />
+            <Skills />
+            <Projects />
+            <Experiences />
+            <Services />
+            {/* <Testimonials /> */}
+            <AiSection />
+            <Contact />
+          </>
+        ) : (
+          <LegalPage page={currentPage} />
+        )}
       </main>
       <Footer />
     </div>

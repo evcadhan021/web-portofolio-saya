@@ -7,6 +7,7 @@ import flutter from '../assets/images/Flutter.png'
 import nodeIcon from '../assets/images/nodeJS.png'
 import DartIcon from '../assets/images/Dart.png'
 import profilePhoto from '../assets/images/PP.png'
+import cv from '../assets/CVmuhamadramdhan.pdf'
 
 export function Home() {
   const technologies = [
@@ -49,7 +50,8 @@ export function Home() {
                 </svg>
               </a>
               <a
-                href="#contact"
+                href={cv}
+                download="CVmuhamadramdhan.pdf"
                 className="px-6 py-3 border border-[#E2E8F0] bg-[#FFFFFF] text-[#0F172A] rounded-xl font-medium hover:border-[#2563EB] hover:text-[#2563EB] dark:border-[#334155] dark:bg-[#1E293B] dark:text-[#F1F5F9] dark:hover:border-[#38BDF8] dark:hover:text-[#38BDF8] transition-all flex items-center gap-2"
               >
                 Download CV

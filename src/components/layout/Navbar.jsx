@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Menu, X, Sun, Moon } from 'lucide-react'
 import { useDarkMode } from '../../hooks/useDarkMode'
+import logo from '../../assets/icons/LogoWebsite.png'
 
 const links = [
   { name: 'Home', href: '#home' },
@@ -9,8 +10,8 @@ const links = [
   { name: 'Projects', href: '#projects' },
   { name: 'Experience', href: '#experience' },
   { name: 'Services', href: '#services' },
-  { name: 'Contact', href: '#contact' },
   { name: 'AI Tools', href: '#ai' },
+  { name: 'Contact', href: '#contact' },
 ]
 
 export function Navbar() {
@@ -28,23 +29,11 @@ export function Navbar() {
             className="flex items-center gap-2 cursor-pointer group"
             onClick={() => setIsOpen(false)}
           >
-            <span className="w-6 h-6 rounded-xl bg-[#2563EB] dark:bg-[#38BDF8] flex items-center justify-center text-white dark:text-[#0F172A] group-hover:rotate-12 transition-transform">
-              <>
-                <svg
-                  className="w-4 h-4"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"
-                  />
-                </svg>
-              </>
-            </span>
+            <img
+              src={logo}
+              alt="Logo DevPorto"
+              className="w-10 h-10 object-contain group-hover:rotate-12 transition-transform"
+            />
             <span className="font-heading font-bold text-xl text-[#0F172A] dark:text-[#F1F5F9] tracking-tight">
               DevPorto
             </span>

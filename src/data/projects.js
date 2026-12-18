@@ -6,6 +6,7 @@ export const projects = [
   {
     id: 'notif-akademik',
     title: 'Notif Akademik',
+    externalUrl: null,
     category: 'Mobile Application',
     description:
       'Sistem notifikasi akademik real-time untuk mahasiswa yang mengintegrasikan jadwal kuliah, deadline tugas, dan pengumuman kampus dalam satu platform.',
@@ -19,6 +20,7 @@ export const projects = [
   {
     id: 'Hadistku',
     title: 'Hadistku',
+    externalUrl: 'https://play.google.com/store/apps/details?id=com.faiz.hadistku',
     category: 'Mobile Application',
     description:
       'Aplikasi mobile yang menyediakan koleksi hadist lengkap dengan fitur pencarian, bookmark, dan notifikasi harian untuk memudahkan pengguna dalam mengakses dan mempelajari hadist.',
@@ -32,6 +34,7 @@ export const projects = [
   {
     id: 'Trekko',
     title: 'Trekko',
+    externalUrl: null,
     category: 'Mobile Application',
     description:
       'TREKKO adalah aplikasi penyewaan perlengkapan mendaki gunung yang memudahkan pendaki mencari dan menyewa alat outdoor tanpa harus membelinya.',

@@ -4,38 +4,50 @@ const services = [
   {
     title: 'Landing Page Development',
     description:
-      'High-converting, responsive landing pages optimized for your business needs.',
+      'Landing page yang responsif dan dirancang untuk meningkatkan konversi sesuai kebutuhan bisnis Anda.',
     icon: '📄',
   },
   {
     title: 'Company Profile Website',
     description:
-      'Modern and professional company profile website that reflects your brand identity.',
+      'Website company profile modern dan profesional yang mencerminkan identitas brand Anda.',
     icon: '🏢',
   },
   {
     title: 'Business Website',
     description:
-      'Complete business website with features needed to support business growth.',
+      'Website bisnis lengkap dengan fitur-fitur yang dibutuhkan untuk mendukung pertumbuhan usaha.',
     icon: '💼',
   },
   {
     title: 'Website Maintenance',
     description:
-      'Website maintenance services including updates, security, and performance optimization.',
+      'Layanan pemeliharaan website meliputi pembaruan, keamanan, dan optimalisasi performa.',
     icon: '🔧',
   },
   {
     title: 'Responsive Application Development',
     description:
-      'Responsive application development that runs smoothly on all devices, desktop and mobile.',
+      'Pengembangan aplikasi responsif yang bekerja dengan lancar di berbagai perangkat, desktop maupun mobile.',
     icon: '📱',
   },
   {
     title: 'Application Maintenance',
     description:
-      'Application maintenance including bug fixes, feature updates, and technical support.',
+      'Pemeliharaan aplikasi meliputi perbaikan bug, pembaruan fitur, dan dukungan teknis.',
     icon: '🛠️',
+  },
+  {
+    title: 'Website and Application Development',
+    description:
+      'Menerima jasa pembuatan website dan aplikasi yang dirancang sesuai kebutuhan, tujuan, dan karakteristik bisnis Anda.',
+    icon: '💻',
+  },
+  {
+    title: 'Application Publication & Website Deployment',
+    description:
+      'Membantu memublikasikan aplikasi Android ke Google Play Store atau melakukan deployment website agar dapat diakses secara online.',
+    icon: '🚀',
   },
 ]
 
